@@ -1,0 +1,28 @@
+.trajectory-view-toggle { display: inline-flex; gap: 3px; margin-top: 12px; padding: 3px; border: 1px solid var(--color-border-surface-divider); border-radius: 8px; background: white; }
+.trajectory-view-toggle button { border: 0; border-radius: 5px; padding: 6px 12px; background: transparent; color: #526174; cursor: pointer; }
+.trajectory-view-toggle button[aria-pressed="true"] { background: #e5edfa; color: #1d4974; font-weight: 700; }
+.trajectory-view-toggle button:focus-visible, .trajectory-overview-item:focus-visible { outline: 2px solid #1d4974; outline-offset: 2px; }
+.trajectory-overview { display: grid; grid-template-columns: minmax(190px, 36%) minmax(0, 1fr); gap: 12px; margin-top: 14px; align-items: start; }
+.trajectory-overview-list { display: grid; gap: 5px; max-height: min(70vh, 850px); overflow: auto; padding: 2px; }
+.trajectory-overview-item { display: grid; gap: 5px; width: 100%; padding: 10px; border: 1px solid var(--color-border-surface-divider); border-left: 3px solid #94a8bd; border-radius: 8px; background: white; text-align: left; cursor: pointer; }
+.trajectory-overview-item.tool-result { margin-left: 10px; width: calc(100% - 10px); border-left-color: #66a581; }
+.trajectory-overview-item.selected { border-color: #477ca7; border-left-color: #1d4974; background: #f1f6fc; }
+.trajectory-overview-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; font-size: .83rem; }
+.trajectory-overview-line .trajectory-step-number { width: 24px; height: 24px; }
+.trajectory-kind-icon { display: inline-flex; flex: 0 0 22px; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; }
+.trajectory-kind-icon[data-kind="system"] { color: #68558a; background: #f0ecf6; }
+.trajectory-kind-icon[data-kind="user"] { color: #315f93; background: #eaf1f9; }
+.trajectory-kind-icon[data-kind="agent"] { color: #684b8e; background: #f1ecf8; }
+.trajectory-kind-icon[data-kind="tool-call"] { color: #8b5c24; background: #fbf0df; }
+.trajectory-kind-icon[data-kind="tool-result"] { color: #23704d; background: #e5f4eb; }
+.trajectory-overview-preview { overflow: hidden; color: #526174; font-size: .8rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.trajectory-overview-counts { color: #745614; font-size: .73rem; }
+.trajectory-overview-detail { position: sticky; top: 245px; min-width: 0; border: 1px solid var(--color-border-surface-divider); border-radius: 10px; background: white; overflow: hidden; }
+.trajectory-overview-detail-heading { display: flex; align-items: center; gap: 8px; padding: 12px; background: #f6f8fb; }
+.trajectory-overview-detail .trajectory-step-body { max-height: min(65vh, 800px); overflow: auto; }
+@media (max-width: 680px) {
+  .trajectory-overview { grid-template-columns: 1fr; }
+  .trajectory-overview-list { display: flex; max-height: 190px; overflow: auto; }
+  .trajectory-overview-item, .trajectory-overview-item.tool-result { flex: 0 0 180px; width: 180px; margin-left: 0; }
+  .trajectory-overview-detail { position: static; }
+}

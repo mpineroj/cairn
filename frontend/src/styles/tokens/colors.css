@@ -1,0 +1,66 @@
+:root{
+/* ---- Base palettes (verbatim from the product build) ---- */
+--color-white:#fff;--color-black:#000;
+--color-gray-50:#f9fafb;--color-gray-100:#f3f4f6;--color-gray-200:#e5e7eb;--color-gray-300:#d1d5db;--color-gray-400:#9ca3af;--color-gray-500:#6b7280;--color-gray-600:#4b5563;--color-gray-700:#374151;--color-gray-800:#1f2937;
+/* forest = the primary teal ramp */
+--color-forest-50:#f1f9f9;--color-forest-100:#daf0f1;--color-forest-200:#bde3e5;--color-forest-300:#67c6d0;--color-forest-400:#46929b;--color-forest-500:#1c8c9b;--color-forest-600:#147885;--color-forest-700:#2f626f;--color-forest-800:#2d525d;
+/* rust = negative / exclude / error */
+--color-rust-100:#ffefeb;--color-rust-200:#ffded6;--color-rust-300:#ffc2b3;--color-rust-600:#e96d4e;--color-rust-700:#c94726;--color-rust-800:#a13e26;
+/* sun = uncertain / maybe / warning */
+--color-sun-50:#fffdf5;--color-sun-100:#fef8e5;--color-sun-200:#fcf2cf;--color-sun-300:#f8e5aa;--color-sun-500:#f0b860;--color-sun-600:#e1913d;--color-sun-700:#bf5717;--color-sun-800:#a94a22;
+/* asparagus + lime = affirmative / success */
+--color-asparagus-50:#fafcf8;--color-asparagus-100:#f0f6ec;--color-asparagus-200:#d7e9ce;--color-asparagus-600:#508038;--color-asparagus-700:#3e6729;--color-asparagus-800:#345426;
+--color-lime-100:#f8fae8;--color-lime-600:#92b038;--color-lime-700:#667d26;--color-lime-800:#536327;
+
+/* ---- Semantic: text ---- */
+--color-text-primary:#1f2937;--color-text-secondary:#6b7280;--color-text-secondary-strong:#475569;--color-text-tertiary:#9ca3af;--color-text-divider:#d1d5db;
+--color-text-review-primary:#374151;
+--color-text-shimmer-strong:#292524;--color-text-shimmer:#78716c;
+--color-text-accent:#147885;--color-text-accent-strong:#2f626f;--color-text-accent-intense:#2d525d;
+--color-logo:#313848;
+
+/* ---- Semantic: icon ---- */
+--color-icon-primary:#374151;--color-icon-secondary:#6b7280;--color-icon-tertiary:#9ca3af;
+--color-icon-accent:#147885;--color-icon-accent-light:#46929b;
+
+/* ---- Semantic: border ---- */
+--color-border-light:#00000005;--color-border-default:#0000001a;--color-border-medium:#00000020;--color-border-strong:#0000002e;
+--color-border-surface-divider:#e5e7eb;--color-border-ui-divider:#e5e5e5;--color-border-preflight:#e5e7eb;
+--color-border-input-focus-muted:#a8a29e;
+--color-border-accent-soft:#bde3e5;--color-border-accent-medium:#67c6d0;--color-border-accent-light:#46929b;--color-border-accent-focus:#1c8c9b;--color-border-accent:#147885;
+
+/* ---- Semantic: surfaces ---- */
+--color-bg-default:#fff;--color-bg-light:#f9fafb;--color-bg-medium:#f3f4f6;--color-bg-heavy:#e5e7eb;
+--color-bg-default-transparent:#fff0;--color-bg-light-transparent:#f9fafb00;
+--color-bg-inverse:#374151;
+--color-bg-media-control:#4b5563;--color-bg-media-control-hover:#374151;
+--color-bg-accent-lightest:#f1f9f9;--color-bg-accent-lighter:#daf0f1;--color-bg-accent-light:#bde3e5;--color-bg-accent-medium:#67c6d0;--color-bg-accent:#147885;--color-bg-accent-strong:#2f626f;--color-bg-accent-hover:#116977;
+
+/* ---- Overlays + highlights ---- */
+--color-overlay-fill-light:#0000000a;--color-overlay-fill:#0000000f;--color-overlay-fill-strong:#0000001a;
+--color-overlay-hover-light:#0000000a;--color-overlay-hover:#0000000f;--color-overlay-hover-strong:#0000001c;--color-overlay-hover-raised:#fff9;
+--color-overlay-backdrop:#64748b80;
+--color-outline-hover-subtle:#f3f4f680;
+--color-artifact-review-highlight-base:#0000001a;--color-artifact-review-highlight-additional:#0000000d;
+
+/* ---- Semantic: error / exclude ---- */
+--color-text-error:#c94726;--color-text-error-intense:#a13e26;--color-text-error-soft:#e96d4e;
+--color-icon-error:#c94726;
+--color-border-error:#ffded6;--color-border-error-strong:#c94726;
+--color-bg-error-light:#ffefeb;--color-bg-error-strong:#ffc2b3;--color-bg-error:#c94726;--color-bg-error-subtle:#fff7f5;
+
+/* ---- Semantic: warning / maybe ---- */
+--color-text-warning:#bf5717;--color-text-warning-intense:#a94a22;
+--color-icon-warning:#e1913d;
+--color-border-warning:#fcf2cf;
+--color-bg-warning-light:#fef8e5;--color-bg-warning-strong:#fcf2cf;--color-bg-warning:#e1913d;
+
+/* ---- Judgement aliases (Include / Maybe / Exclude) ----
+   The product renders Include/Yes on the teal ramp, Maybe on sun, Exclude/No on rust. */
+--color-judgement-include-bg:#daf0f1;--color-judgement-include-text:#2d525d;--color-judgement-include-dot:#147885;
+--color-judgement-maybe-bg:#fef8e5;--color-judgement-maybe-text:#a94a22;--color-judgement-maybe-dot:#e1913d;
+--color-judgement-exclude-bg:#ffefeb;--color-judgement-exclude-text:#a13e26;--color-judgement-exclude-dot:#c94726;
+
+/* ---- Citation highlight (sentence-level provenance) ---- */
+--color-highlight-citation:#daf0f1;--color-highlight-citation-strong:#bde3e5;
+}

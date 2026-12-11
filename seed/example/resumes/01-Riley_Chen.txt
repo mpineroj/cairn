@@ -1,0 +1,5 @@
+Riley Chen — Research associate
+Civic AI Lab, 2023–2025
+Coauthored a report on a city benefits chatbot used by residents applying for housing support. Cleaned 1,200 anonymized support logs, coded recurring errors, and produced figures comparing completion rates before and after a chatbot update. The project lead chose the research question, study design, and final recommendations. Riley drafted the methods appendix and presented limitations to the city team.
+
+Earlier work: built a literature review on algorithmic access to benefits. No independently led study or first-author publication is listed.

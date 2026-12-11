@@ -1,0 +1,12 @@
+{
+  "version": "public-example-v2",
+  "workspaces": [
+    {
+      "kind": "evidence",
+      "name": "Paper screening",
+      "sources": "studies.csv",
+      "criteria": [],
+      "order": "routed"
+    }
+  ]
+}

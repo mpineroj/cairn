@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: cairn
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health/
+    # Web and worker processes share SQLite on this one mounted disk.
+    numInstances: 1
+    autoDeployTrigger: off
+    disk:
+      name: screening-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: SCREENING_MODEL
+        sync: false
+      - key: SCREENING_GUEST_ACCESS
+        value: "1"
+      - key: SCREENING_USER_CALL_LIMIT
+        value: "25"
+      - key: SCREENING_DAILY_CALL_LIMIT
+        value: "100"
+      - key: SCREENING_TOTAL_CALL_LIMIT
+        value: "500"
+      - key: SCREENING_ACCOUNT_LIMIT
+        value: "100"
+      - key: SCREENING_APP_VERSION
+        value: paper-v1.0

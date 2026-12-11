@@ -1,0 +1,15 @@
+:root{
+/* Elevation is rare in this system. Surfaces separate with 1px borders first;
+   shadows appear only on things that float above the document. */
+--shadow-common:0px 1px 2px #0000004d,0px 5px 7px #0003;
+--shadow-floating:0px 2px 3px #0003,0px 10px 11px #0000003d,0px 22px 24px #0000004d;
+--shadow-notebook-menu:0px 4px 4px #0000003d,0px 12px 16px #00000047,0px 16px 42px #0000005c;
+--shadow-toast:0px 16px 22px 2px #00000061,0px 4px 8px 2px #00000042;
+--shadow-light:0px 11px 40px -5px #0006;
+--shadow-top-edge:0px -2px 8px #0000003d;
+/* The one branded shadow: the home search input glows teal */
+--shadow-home-input-rest:0 4px 8px #1c8c9b26;
+--shadow-home-input-focus:0 4px 12px #1c8c9b40;
+--shadow-home-input-flash-peak:0 4px 20px #1c8c9b59;
+--blur-lg:16px;
+}

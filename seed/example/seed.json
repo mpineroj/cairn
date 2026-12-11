@@ -1,0 +1,49 @@
+{
+  "version": "example-v1",
+  "workspaces": [
+    {
+      "kind": "resume",
+      "name": "Resume screening",
+      "sources": "resumes",
+      "criteria": [
+        {
+          "name": "Independent public-interest AI research",
+          "instruction": "The candidate has conducted research on how AI affects public services or the people who use them.",
+          "weight": "medium"
+        },
+        {
+          "name": "AI system focus",
+          "instruction": "The candidate has studied an AI system used in a public-service setting.",
+          "weight": "medium"
+        },
+        {
+          "name": "Measured effects on service users",
+          "instruction": "The candidate has analyzed measured outcomes for people using a public service.",
+          "weight": "medium"
+        }
+      ]
+    },
+    {
+      "kind": "evidence",
+      "name": "Evidence screening",
+      "sources": "studies.csv",
+      "criteria": [
+        {
+          "name": "Empirical public outcomes",
+          "instruction": "The study reports measured outcomes for people using a digital public infrastructure system.",
+          "weight": "medium"
+        },
+        {
+          "name": "Original empirical research",
+          "instruction": "The study uses data to evaluate a digital public service.",
+          "weight": "medium"
+        },
+        {
+          "name": "Digital public infrastructure relevance",
+          "instruction": "The study examines a digital public infrastructure system used for public services.",
+          "weight": "medium"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "review": "Cozim-Melges_2024",
+  "note": "The published inclusion (I1-I7) and exclusion (E1-E5) items are not paired by number, so they are mapped to named criteria by hand. Text is quoted from the SYNERGY metadata; the source items are listed for each criterion.",
+  "criteria": [
+    {"name": "Language", "sources": ["I1"], "include": "English text", "exclude": ""},
+    {"name": "Publication type", "sources": ["I2"], "include": "published and peer-reviewed", "exclude": ""},
+    {"name": "Agricultural practices", "sources": ["I3", "E5"], "include": "with discriminated agricultural practices",
+     "exclude": "no discrimination between practices impacts on surrogate species"},
+    {"name": "Target species", "sources": ["I4", "E3"], "include": "with specific targeted species",
+     "exclude": "a varying targeted species of the study"},
+    {"name": "Spatial scale", "sources": ["I5"], "include": "on a scale ranging from farm to landscape", "exclude": ""},
+    {"name": "Agroecosystem biodiversity", "sources": ["I6"], "include": "focused on the biodiversity of agroecosystems", "exclude": ""},
+    {"name": "Field data", "sources": ["I7", "E2"], "include": "sampled data from real life scenarios",
+     "exclude": "laboratory studies or Greenhouse Studies"},
+    {"name": "Study design and statistics", "sources": ["E1", "E3", "E4"], "include": "",
+     "exclude": "no methods to calculate statistical significance; no explicit methodology and a varying control object (e.g. crops); no control group established or relatable to our reference"}
+  ]
+}

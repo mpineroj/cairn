@@ -1,0 +1,3 @@
+# Application dependencies are locked in backend/uv.lock.
+gunicorn==23.0.0
+whitenoise==6.9.0

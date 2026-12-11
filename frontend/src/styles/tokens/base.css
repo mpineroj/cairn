@@ -1,0 +1,6 @@
+body{font-size:13px;font-family:var(--font-body);color:var(--color-text-primary);font-feature-settings:"kern";margin:0}
+a{color:var(--color-text-accent);text-decoration:none}
+a:hover{color:var(--color-text-accent-strong);text-decoration:underline}
+*{box-sizing:border-box}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--color-border-accent-focus);outline-offset:1px}
