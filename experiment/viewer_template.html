@@ -1,0 +1,224 @@
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: rubric picker on top; the participant's input (left) beside its output (right); answer key folded below each card. */
+:root {
+  --bg: #f6f7f8;
+  --surface: #ffffff;
+  --sunk: #eef1f3;
+  --ink: #16202a;
+  --muted: #5b6875;
+  --line: #d9dee3;
+  --accent: #0f6e74;
+  --accent-soft: #d8eeee;
+  --key: #8a4fb0;
+  --key-soft: #f0e6f6;
+  --font-display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11171d; --surface: #18212a; --sunk: #141b22; --ink: #e6ebef; --muted: #9aa7b3; --line: #2c3742;
+    --accent: #5cc3c8; --accent-soft: #143a3d; --key: #c79ae6; --key-soft: #2e2238;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11171d; --surface: #18212a; --sunk: #141b22; --ink: #e6ebef; --muted: #9aa7b3; --line: #2c3742;
+  --accent: #5cc3c8; --accent-soft: #143a3d; --key: #c79ae6; --key-soft: #2e2238;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.55; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.015em; }
+h2 { font-size: 1.15rem; font-weight: 700; }
+h3 { font-size: 1rem; font-weight: 700; }
+p { margin: 0; }
+code, .mono { font-family: var(--font-mono); font-size: 0.86em; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.muted { color: var(--muted); }
+header { display: grid; gap: 10px; }
+header p { max-width: 70ch; color: var(--muted); }
+
+/* Picker */
+nav.picker { display: grid; gap: 10px; }
+.groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+.group { display: grid; gap: 6px; align-content: start; }
+.group .eyebrow { padding-left: 2px; }
+.pick { display: grid; gap: 6px; }
+.pick a { display: grid; gap: 2px; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-radius: 6px; padding: 8px 12px; }
+.pick a:hover { border-color: var(--accent); }
+.pick a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pick a[aria-current="page"] { border-color: var(--accent); background: var(--accent-soft); }
+.pick .code { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 500; }
+.pick .names { font-family: var(--font-display); font-size: 0.82rem; color: var(--muted); }
+
+/* Toolbar */
+.bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 18px; }
+.bar h2 { font-family: var(--font-mono); font-weight: 500; font-size: 1.2rem; }
+.bar .left { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; min-width: 0; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+button, .navbtn { font-family: var(--font-display); font-size: 0.9rem; font-weight: 500; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer; text-decoration: none; }
+button:hover, .navbtn:hover { border-color: var(--accent); }
+button:focus-visible, .navbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.key-toggle[aria-pressed="true"] { background: var(--key-soft); border-color: var(--key); color: var(--key); }
+
+/* Two panels */
+.panels { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: start; }
+@media (max-width: 880px) { .panels { grid-template-columns: 1fr; } }
+.panel { display: grid; gap: 14px; min-width: 0; }
+.panel-head { display: grid; gap: 4px; }
+.panel-head p { font-size: 0.92rem; color: var(--muted); }
+
+.msg { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); overflow: hidden; }
+.msg .role { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+  background: var(--sunk); padding: 6px 12px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 8px; }
+.msg pre { margin: 0; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.6; }
+.msg.user pre { font-size: 0.9rem; }
+.notseen { border: 1px dashed var(--line); border-radius: 6px; padding: 10px 14px; font-size: 0.9rem; color: var(--muted); display: grid; gap: 4px; }
+
+.cards { display: grid; gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; display: grid; gap: 8px; }
+.card .top { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; justify-content: space-between; }
+.card .weight { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+.card p.def { font-size: 1rem; }
+.pub { border-top: 1px dashed var(--key); padding-top: 8px; display: grid; gap: 4px; font-size: 0.93rem; }
+.pub .tag, .omitted .tag { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--key); }
+.pub b { font-family: var(--font-display); font-size: 0.85rem; }
+.omitted { border: 1px solid var(--key); background: var(--key-soft); border-radius: 6px; padding: 12px 16px; display: grid; gap: 8px; }
+.omitted h3 { color: var(--key); font-size: 0.95rem; }
+.omitted .item { display: grid; gap: 2px; font-size: 0.93rem; }
+.omitted .item b { font-family: var(--font-display); }
+details.raw { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+details.raw summary { cursor: pointer; padding: 8px 12px; font-family: var(--font-display); font-size: 0.9rem; }
+details.raw pre { margin: 0; padding: 10px 14px; border-top: 1px solid var(--line); max-height: 420px; overflow: auto; font-family: var(--font-mono); font-size: 0.78rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+dl.meta { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 0; font-family: var(--font-mono); font-size: 0.78rem; }
+dl.meta dt { color: var(--muted); }
+dl.meta dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow" id="eyebrow"></span>
+    <h1 id="title"></h1>
+    <p>Each rubric is the simulated reviewer's starting point. On the left is everything the model received when it drafted the rubric, word for word. On the right is what it wrote, as it will appear in the app. The answer key is hidden until you ask for it.</p>
+  </header>
+
+  <nav class="picker" aria-label="Rubrics">
+    <div class="groups" id="groups"></div>
+  </nav>
+
+  <div class="bar">
+    <div class="left"><h2 id="rubric-code"></h2><span class="muted" id="rubric-sub"></span></div>
+    <div class="btns">
+      <a class="navbtn" id="prev" href="#">← Previous</a>
+      <a class="navbtn" id="next" href="#">Next →</a>
+      <button class="key-toggle" id="key-toggle" type="button" aria-pressed="false">Show answer key</button>
+    </div>
+  </div>
+
+  <div class="panels">
+    <section class="panel" aria-labelledby="saw-h">
+      <div class="panel-head"><h2 id="saw-h">What the participant saw</h2><p>The full input to the model. Nothing else was in its context.</p></div>
+      <div class="msg"><div class="role"><span>System prompt</span><span id="prompt-version"></span></div><pre id="system"></pre></div>
+      <div class="msg user"><div class="role"><span>User message</span></div><pre id="user"></pre></div>
+      <div class="notseen"><b>Not shown to the participant</b><span>No papers, no published criteria, no app screens, and not the names of the criteria left out.</span></div>
+    </section>
+
+    <section class="panel" aria-labelledby="wrote-h">
+      <div class="panel-head"><h2 id="wrote-h">What it wrote</h2><p>The frozen rubric this participant starts from in the app.</p></div>
+      <div class="cards" id="cards"></div>
+      <div class="omitted" id="omitted" hidden></div>
+      <details class="raw"><summary>Raw model response (JSON)</summary><pre id="raw"></pre></details>
+      <dl class="meta" id="meta"></dl>
+    </section>
+  </div>
+
+  <footer id="footer"></footer>
+</div>
+
+<script>
+const DATA = __DATA__;
+const rows = DATA.rubrics;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const short = n => n.replace("Machine learning (ML) technique", "ML technique").replace("Health behavior promoted by the intervention", "Health behavior");
+
+$("eyebrow").textContent = `Starting rubrics · ${DATA.review} · split s${DATA.seed} · ${rows.length} rubrics`;
+$("title").textContent = DATA.title;
+document.title = DATA.title;
+$("footer").innerHTML = `Review: <i>${esc(DATA.review_title)}</i>. Rendered ${esc(DATA.rendered)} from <code>${esc(DATA.source)}</code>.`;
+
+// Picker, grouped by subset size
+const sizes = [...new Set(rows.map(r => r.size))].sort((a, b) => a - b);
+$("groups").innerHTML = sizes.map(k => `
+  <div class="group"><span class="eyebrow">${k} criteria named</span><div class="pick">
+    ${rows.filter(r => r.size === k).map(r => `<a href="#${r.rubric}" data-r="${r.rubric}"><span class="code">${r.rubric}</span><span class="names">${r.sampled.map(short).map(esc).join(" · ")}</span></a>`).join("")}
+  </div></div>`).join("");
+
+let showKey = false;
+try { showKey = localStorage.getItem("rubric-viewer-key") === "1"; } catch (e) {}
+
+function render() {
+  const id = (location.hash || "").slice(1);
+  const i = Math.max(0, rows.findIndex(r => r.rubric === id));
+  const r = rows[i];
+  document.querySelectorAll(".pick a").forEach(a => {
+    if (a.dataset.r === r.rubric) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  $("rubric-code").textContent = r.rubric;
+  $("rubric-sub").textContent = `${r.size} of ${r.size + r.omitted.length} criteria named · pack ${r.pack_version}`;
+  $("prev").href = "#" + rows[(i - 1 + rows.length) % rows.length].rubric;
+  $("next").href = "#" + rows[(i + 1) % rows.length].rubric;
+  $("system").textContent = r.system;
+  $("user").textContent = r.user;
+  $("prompt-version").textContent = r.prompt_version;
+
+  $("cards").innerHTML = r.criteria.map((c, n) => {
+    const pub = r.published[c.name];
+    const key = showKey && pub ? `<div class="pub"><span class="tag">Published (answer key)</span>
+      <p><b>Include:</b> ${esc(pub.include)}</p>${pub.exclude ? `<p><b>Exclude:</b> ${esc(pub.exclude)}</p>` : ""}</div>` : "";
+    return `<article class="card"><div class="top"><h3>${n + 1}. ${esc(c.name)}</h3><span class="weight">weight: ${esc(c.weight)}</span></div>
+      <p class="def">${esc(c.instruction)}</p>${key}</article>`;
+  }).join("");
+
+  const om = $("omitted");
+  om.hidden = !showKey;
+  om.innerHTML = r.omitted.length ? `<h3>Left out of this rubric (answer key)</h3>` + r.omitted.map(n => {
+    const pub = r.published[n] || {};
+    return `<div class="item"><b>${esc(n)}</b><span>Include: ${esc(pub.include)}${pub.exclude ? ` · Exclude: ${esc(pub.exclude)}` : ""}</span></div>`;
+  }).join("") : `<h3>No criteria were left out of this rubric</h3>`;
+
+  $("raw").textContent = JSON.stringify(r.answer, null, 2);
+  const u = (r.meta && r.meta.usage) || {};
+  const metaRows = [["model", r.meta.model || r.model], ["effort", r.effort], ["prompt", r.prompt_version], ["stop reason", r.meta.stop_reason],
+    ["tokens in / out", `${u.input_tokens ?? "–"} / ${u.output_tokens ?? "–"}`], ["response id", r.meta.id]];
+  $("meta").innerHTML = metaRows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v ?? "–")}</dd>`).join("");
+
+  const btn = $("key-toggle");
+  btn.setAttribute("aria-pressed", String(showKey));
+  btn.textContent = showKey ? "Hide answer key" : "Show answer key";
+}
+
+$("key-toggle").addEventListener("click", () => {
+  showKey = !showKey;
+  try { localStorage.setItem("rubric-viewer-key", showKey ? "1" : "0"); } catch (e) {}
+  render();
+});
+window.addEventListener("hashchange", render);
+document.addEventListener("keydown", e => {
+  if (e.target.closest("input, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "ArrowLeft") location.hash = $("prev").getAttribute("href");
+  if (e.key === "ArrowRight") location.hash = $("next").getAttribute("href");
+});
+render();
+</script>

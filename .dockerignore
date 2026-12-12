@@ -1,0 +1,21 @@
+.git
+.local
+**/.venv
+**/node_modules
+**/dist
+**/__pycache__
+.env
+**/.env
+*.sqlite3
+
+# Build context must not carry credentials or local database backups.
+**/.env.*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.sqlite*
+**/*.db
+**/*.db-*
+**/*-api-key
+**/*-insttoken
+**/participant-credentials.txt

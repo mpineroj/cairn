@@ -1,0 +1,18 @@
+:root{
+--default-transition-duration:.15s;/* @kind other */
+--default-transition-timing-function:cubic-bezier(.4,0,.2,1);/* @kind other */
+--ease-in:cubic-bezier(.4,0,1,1);/* @kind other */--ease-out:cubic-bezier(0,0,.2,1);/* @kind other */--ease-in-out:cubic-bezier(.4,0,.2,1);/* @kind other */
+--animate-fade-in:fade-in .15s ease-out forwards;/* @kind other */
+--animate-spin:spin 1s linear infinite;/* @kind other */
+--animate-pulse:pulse 2s cubic-bezier(.4,0,.6,1) infinite;/* @kind other */
+--animate-ping:ping 1s cubic-bezier(0,0,.2,1) infinite;/* @kind other */
+--animate-shimmer:shimmer 2s linear infinite;/* @kind other */
+--animate-flask-shake:flask-shake 4s ease-in-out infinite;/* @kind other */
+--animate-flask-swirl:flask-swirl 4s linear infinite;/* @kind other */
+--animate-param-flash:param-flash-expand .6s ease-in-out;/* @kind other */
+}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@keyframes fade-in-lift{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{opacity:.5}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}

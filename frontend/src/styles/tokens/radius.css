@@ -1,0 +1,5 @@
+:root{
+--radius-0:0rem;--radius-4:.25rem;--radius-8:.5rem;--radius-12:.75rem;--radius-16:1rem;
+--radius-sm:.25rem;--radius-md:.375rem;--radius-lg:.5rem;--radius-xl:.75rem;--radius-2xl:1rem;--radius-3xl:1.5rem;
+--radius-pill:999px; /* judgement badges and toolbar chips */
+}
